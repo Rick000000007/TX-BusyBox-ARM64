@@ -1,0 +1,69 @@
+  SPLIT   include/autoconf.h -> include/config/*
+  GEN     include/bbconfigopts.h
+  GEN     include/common_bufsiz.h
+  GEN     include/embedded_scripts.h
+  HOSTCC  applets/usage
+  HOSTCC  applets/applet_tables
+  GEN     include/usage_compressed.h
+  GEN     include/applet_tables.h include/NUM_APPLETS.h
+  GEN     include/applet_tables.h include/NUM_APPLETS.h
+  HOSTCC  applets/usage_pod
+  CC      applets/applets.o
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+  LD      applets/built-in.o
+gcc: warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]
+  DOC     busybox.pod
+  DOC     BusyBox.txt
+/data/data/com.termux/files/usr/bin/sh: 1: pod2text: not found
+  DOC     busybox.1
+make: [/data/data/com.termux/files/home/txbb/busybox/Makefile.custom:159: docs/BusyBox.txt] Error 127 (ignored)
+/data/data/com.termux/files/usr/bin/sh: 1: pod2man: not found
+make: [/data/data/com.termux/files/home/txbb/busybox/Makefile.custom:164: docs/busybox.1] Error 127 (ignored)
+/data/data/com.termux/files/usr/bin/sh: 1: pod2html: not found
+make: [/data/data/com.termux/files/home/txbb/busybox/Makefile.custom:174: docs/busybox.net/BusyBox.html] Error 127 (ignored)
+  DOC     BusyBox.html
+  CC      libbb/appletlib.o
+  CC      libbb/lineedit.o
+  CC      miscutils/bbconfig.o
+  CC      libbb/vfork_daemon_rexec.o
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+  AR      miscutils/lib.a
+  AR      libbb/lib.a
+  CC      shell/ash.o
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+  CC      util-linux/uevent.o
+  CC      util-linux/unshare.o
+  CC      util-linux/volume_id/get_devname.o
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+  AR      util-linux/lib.a
+  AR      util-linux/volume_id/lib.a
+  AR      shell/lib.a
+  LINK    busybox_unstripped
+Trying libraries: m rt
+ Library m is needed, can't exclude it (yet)
+ Library rt is not needed, excluding it
+ Library m is needed, can't exclude it (yet)
+Final link with: m

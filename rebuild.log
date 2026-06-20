@@ -1,0 +1,62 @@
+rm -f .kernelrelease
+echo 1.37.0.git > .kernelrelease
+/data/data/com.termux/files/home/txbb/busybox/scripts/gen_build_files.sh /data/data/com.termux/files/home/txbb/busybox /data/data/com.termux/files/home/txbb/busybox
+make -f scripts/Makefile.build obj=scripts/basic
+mkdir -p .tmp_versions
+rm -f .tmp_versions/*
+make -f scripts/Makefile.build obj=applets
+make -f scripts/Makefile.build obj=.
+make -f scripts/Makefile.build obj=scripts
+make -f scripts/Makefile.build obj=applets
+make -f scripts/Makefile.build obj=archival
+make -f scripts/Makefile.build obj=archival/libarchive
+make -f scripts/Makefile.build obj=console-tools
+make -f scripts/Makefile.build obj=coreutils
+make -f scripts/Makefile.build obj=coreutils/libcoreutils
+make -f scripts/Makefile.build obj=debianutils
+make -f scripts/Makefile.build obj=klibc-utils
+make -f scripts/Makefile.build obj=e2fsprogs
+make -f scripts/Makefile.build obj=editors
+make -f scripts/Makefile.build obj=findutils
+make -f scripts/Makefile.build obj=init
+make -f scripts/Makefile.build obj=libbb
+make -f scripts/Makefile.build obj=libpwdgrp
+make -f scripts/Makefile.build obj=loginutils
+make -f scripts/Makefile.build obj=mailutils
+make -f scripts/Makefile.build obj=miscutils
+make -f scripts/Makefile.build obj=modutils
+make -f scripts/Makefile.build obj=networking
+make -f scripts/Makefile.build obj=networking/libiproute
+make -f scripts/Makefile.build obj=networking/udhcp
+make -f scripts/Makefile.build obj=printutils
+make -f scripts/Makefile.build obj=procps
+make -f scripts/Makefile.build obj=runit
+make -f scripts/Makefile.build obj=selinux
+make -f scripts/Makefile.build obj=shell
+make -f scripts/Makefile.build obj=sysklogd
+make -f scripts/Makefile.build obj=util-linux
+  gcc -Wp,-MD,util-linux/.swaponoff.o.d  -std=gnu99 -Iinclude -Ilibbb  -include include/autoconf.h -D_GNU_SOURCE -DNDEBUG   -DBB_VER='"1.37.0.git"' -Wall -Wshadow -Wwrite-strings -Wundef -Wstrict-prototypes -Wunused -Wunused-parameter -Wunused-function -Wunused-value -Wmissing-prototypes -Wmissing-declarations -Wno-format-security -Wdeclaration-after-statement -Wold-style-definition -finline-limit=0 -fno-builtin-strlen -fomit-frame-pointer -ffunction-sections -fdata-sections -funsigned-char -falign-functions=1 -falign-jumps=1 -falign-labels=1 -falign-loops=1 -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-builtin-printf -Oz -DANDROID -D__ANDROID__ -fPIE    -DKBUILD_BASENAME='"swaponoff"'  -DKBUILD_MODNAME='"swaponoff"' -c -o util-linux/swaponoff.o util-linux/swaponoff.c
+gcc: warning: optimization flag '-finline-limit=0' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-jumps=1' is not supported [-Wignored-optimization-argument]
+gcc: warning: optimization flag '-falign-labels=1' is not supported [-Wignored-optimization-argument]
+util-linux/swaponoff.c:157:9: error: call to undeclared function 'swapoff'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  157 |                 err = swapoff(device);
+      |                       ^
+util-linux/swaponoff.c:171:10: error: call to undeclared function 'swapon'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  171 |                         err = swapon(device, g_flags);
+      |                               ^
+util-linux/swaponoff.c:242:22: error: call to undeclared function 'hasmntopt'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  242 |                         if (do_swapoff || hasmntopt(m, MNTOPT_NOAUTO) == NULL) {
+      |                                           ^
+util-linux/swaponoff.c:242:50: warning: comparison between pointer and integer ('int' and 'void *') [-Wpointer-integer-compare]
+  242 |                         if (do_swapoff || hasmntopt(m, MNTOPT_NOAUTO) == NULL) {
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~
+util-linux/swaponoff.c:247:12: error: incompatible integer to pointer conversion initializing 'char *' with an expression of type 'int' [-Wint-conversion]
+  247 |                                         char *p = hasmntopt(m, "discard");
+      |                                               ^   ~~~~~~~~~~~~~~~~~~~~~~~
+util-linux/swaponoff.c:255:12: error: incompatible integer to pointer conversion initializing 'char *' with an expression of type 'int' [-Wint-conversion]
+  255 |                                         char *p = hasmntopt(m, "pri");
+      |                                               ^   ~~~~~~~~~~~~~~~~~~~
+1 warning and 5 errors generated.
+make[1]: *** [scripts/Makefile.build:198: util-linux/swaponoff.o] Error 1
+make: *** [Makefile:744: util-linux] Error 2
